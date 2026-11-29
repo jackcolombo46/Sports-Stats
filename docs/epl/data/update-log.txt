@@ -1,19 +1,13 @@
 Competizione eng.1 -> docs/epl/data
 Stagione 2026-27: controllo le partite dal 2026-11-25 al 2026-11-29
-Stagione 2026-27: 0 partite nuove
+Stagione 2026-27: 5 partite nuove
+  statistiche di squadra ESPN: accurateCrosses, accurateLongBalls, accuratePasses, blockedShots, crossPct, effectiveClearance, effectiveTackles, foulsCommitted, interceptions, longballPct, offsides, passPct, penaltyKickGoals, penaltyKickShots, possessionPct, redCards, saves, shotPct, shotsOnTarget, tacklePct, totalClearance, totalCrosses, totalLongBalls, totalPasses, totalShots, totalTackles, wonCorners, yellowCards
 Foto Premier League (sito ufficiale): 601 giocatori su 608 nelle rose; elenco 1023; non abbinati 412: ['George Abbott (Spurs)', "Zach Abbott (Nott'm Forest)", 'Ahmed Abdullahi (Sunderland)', 'Joshua Abe (Liverpool)', 'Tayo Adaramola (Crystal Palace)', 'Miracle Adewole (Spurs)', 'Simon Adingra (Sunderland)', 'Demiane Agustien (Arsenal)', 'Damola Ajayi (Spurs)', 'Manuel Akanji (Man City)', 'Matai Akinmboni (Bournemouth)', 'David Akintola (Hull)']
-Indisponibili (regola ultime partite): 53 assenti, 0 in dubbio
+Indisponibili (regola ultime partite): 51 assenti, 0 in dubbio
   Understat (dati): Expecting value: line 1 column 1 (char 0)
 ATTENZIONE Understat: dati delle squadre non trovati nella pagina
-Fatto: 2026-11-29T03:59:39Z 6 file, 45 partite in calendario, 608 giocatori in rosa
-epl: 151 giornate, 494 partite in 7s; occasioni giocatori 1120 (previste 0.732, riuscite 0.74); squadre 2197 (previste 0.75, riuscite 0.739)
-fatto in 0s · partite 0 · errori 0
-confronto con i tabellini: {}
-Competizione eng.1 -> docs/epl/data
-Stagione 2026-27: controllo le partite dal 2026-11-25 al 2026-11-29
-Stagione 2026-27: 0 partite nuove
-Foto Premier League (sito ufficiale): 601 giocatori su 608 nelle rose; elenco 1023; non abbinati 412: ['George Abbott (Spurs)', "Zach Abbott (Nott'm Forest)", 'Ahmed Abdullahi (Sunderland)', 'Joshua Abe (Liverpool)', 'Tayo Adaramola (Crystal Palace)', 'Miracle Adewole (Spurs)', 'Simon Adingra (Sunderland)', 'Demiane Agustien (Arsenal)', 'Damola Ajayi (Spurs)', 'Manuel Akanji (Man City)', 'Matai Akinmboni (Bournemouth)', 'David Akintola (Hull)']
-Indisponibili (regola ultime partite): 53 assenti, 0 in dubbio
-  Understat (dati): Expecting value: line 1 column 1 (char 0)
-ATTENZIONE Understat: dati delle squadre non trovati nella pagina
-Fatto: 2026-11-29T04:00:05Z 6 file, 45 partite in calendario, 608 giocatori in rosa
+Fatto: 2026-11-29T18:20:33Z 6 file, 40 partite in calendario, 608 giocatori in rosa
+epl: 152 giornate, 499 partite in 6s; occasioni giocatori 1130 (previste 0.732, riuscite 0.742); squadre 2218 (previste 0.75, riuscite 0.739)
+epl 2026-27: 5 partite nuove, 0 da fare
+fatto in 0s · partite 5 · errori 0
+confronto con i tabellini: {'gol ok': 157, 'ast ok': 157, 'sh ok': 157, 'sot ok': 156, 'fc ok': 155, 'fs ok': 156, 'yc ok': 156, 'min ok': 155, 'fc diverso': 2, 'yc diverso': 1, 'fs diverso': 1, 'min diverso': 2, 'sot diverso': 1}
