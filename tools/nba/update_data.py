@@ -315,9 +315,13 @@ def injuries():
                     if m:
                         pid = m.group(1)
                         break
+            det = inj.get("details") or {}
             out.append({"id": str(pid) if pid else None, "name": a.get("displayName"),
                         "status": inj.get("status") or (inj.get("type") or {}).get("description"),
-                        "comment": inj.get("shortComment") or "", "date": inj.get("date")})
+                        "comment": inj.get("shortComment") or "", "date": inj.get("date"),
+                        # parte del corpo, lato, tipo e rientro previsto (stima ESPN), notizia completa
+                        "part": det.get("type"), "side": det.get("side"), "detail": det.get("detail"),
+                        "ret": det.get("returnDate"), "long": inj.get("longComment") or ""})
     return out
 
 
