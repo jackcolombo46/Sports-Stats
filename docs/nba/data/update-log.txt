@@ -5,3 +5,6 @@ nba: 205 giornate, 1533 partite in 61s; occasioni giocatori 69478 (previste 0.78
 nba 2026-27: 6 partite nuove, 0 da fare
 fatto in 0s · partite 6 · errori 0
 confronto con i tabellini: {'pts ok': 126, 'reb ok': 124, 'ast ok': 125, 'stl ok': 126, 'blk ok': 125, 'tov ok': 118, 'fg3m ok': 126, 'min ok': 126, 'tov diverso': 8, 'reb diverso': 2, 'blk diverso': 1, 'ast diverso': 1}
+Stagione 2026-27: controllo le partite dal 2026-11-27 al 2026-12-01
+Stagione 2026-27: 0 partite nuove
+Fatto: 2026-12-01T04:13:38Z 4 file, 76 partite in calendario
