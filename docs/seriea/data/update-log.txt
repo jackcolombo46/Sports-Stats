@@ -1,19 +1,13 @@
 Competizione ita.1 -> docs/seriea/data
-Stagione 2026-27: controllo le partite dal 2026-11-26 al 2026-11-30
-Stagione 2026-27: 0 partite nuove
-Foto Serie A (fantacalcio.it): 515 giocatori su 589 in elenco; non abbinati 72: ['ahanor (atalanta)', 'djimsiti (atalanta)', 'vismara (atalanta)', 'dallinga (bologna)', 'albarracin (cagliari)', 'borrelli (cagliari)', 'ciocci (cagliari)', 'mutandwa (cagliari)', 'prati (cagliari)', 'raterink (cagliari)', 'zappa (cagliari)', 'azon (como)', 'cuenca-a (como)', 'kuhn (como)', 'morata (como)']
+Stagione 2026-27: controllo le partite dal 2026-11-26 al 2026-12-01
+Stagione 2026-27: 2 partite nuove
+  statistiche di squadra ESPN: accurateCrosses, accurateLongBalls, accuratePasses, blockedShots, crossPct, effectiveClearance, effectiveTackles, foulsCommitted, interceptions, longballPct, offsides, passPct, penaltyKickGoals, penaltyKickShots, possessionPct, redCards, saves, shotPct, shotsOnTarget, tacklePct, totalClearance, totalCrosses, totalLongBalls, totalPasses, totalShots, totalTackles, wonCorners, yellowCards
+Foto Serie A (fantacalcio.it): 514 giocatori su 589 in elenco; non abbinati 73: ['ahanor (atalanta)', 'djimsiti (atalanta)', 'vismara (atalanta)', 'dallinga (bologna)', 'albarracin (cagliari)', 'borrelli (cagliari)', 'ciocci (cagliari)', 'mutandwa (cagliari)', 'prati (cagliari)', 'raterink (cagliari)', 'zappa (cagliari)', 'azon (como)', 'cuenca-a (como)', 'kuhn (como)', 'morata (como)']
 Indisponibili Serie A (fantacalcio.it): 73 giocatori; giocatori non trovati in rosa: 2 ['Ostigard (Genoa)', 'Terracciano (Milan)']
   Understat (dati): Expecting value: line 1 column 1 (char 0)
 ATTENZIONE Understat: dati delle squadre non trovati nella pagina
-Fatto: 2026-11-30T08:42:29Z 6 file, 32 partite in calendario, 663 giocatori in rosa
-seriea: 175 giornate, 508 partite in 5s; occasioni giocatori 1161 (previste 0.726, riuscite 0.751); squadre 2063 (previste 0.743, riuscite 0.734)
-fatto in 0s · partite 0 · errori 0
-confronto con i tabellini: {}
-Competizione ita.1 -> docs/seriea/data
-Stagione 2026-27: controllo le partite dal 2026-11-26 al 2026-11-30
-Stagione 2026-27: 0 partite nuove
-Foto Serie A (fantacalcio.it): 515 giocatori su 589 in elenco; non abbinati 72: ['ahanor (atalanta)', 'djimsiti (atalanta)', 'vismara (atalanta)', 'dallinga (bologna)', 'albarracin (cagliari)', 'borrelli (cagliari)', 'ciocci (cagliari)', 'mutandwa (cagliari)', 'prati (cagliari)', 'raterink (cagliari)', 'zappa (cagliari)', 'azon (como)', 'cuenca-a (como)', 'kuhn (como)', 'morata (como)']
-Indisponibili Serie A (fantacalcio.it): 73 giocatori; giocatori non trovati in rosa: 2 ['Ostigard (Genoa)', 'Terracciano (Milan)']
-  Understat (dati): Expecting value: line 1 column 1 (char 0)
-ATTENZIONE Understat: dati delle squadre non trovati nella pagina
-Fatto: 2026-11-30T08:42:40Z 6 file, 32 partite in calendario, 663 giocatori in rosa
+Fatto: 2026-12-01T00:20:18Z 6 file, 30 partite in calendario, 665 giocatori in rosa
+seriea: 176 giornate, 510 partite in 7s; occasioni giocatori 1167 (previste 0.726, riuscite 0.752); squadre 2072 (previste 0.743, riuscite 0.735)
+seriea 2026-27: 2 partite nuove, 0 da fare
+fatto in 0s · partite 2 · errori 0
+confronto con i tabellini: {'gol ok': 62, 'ast ok': 62, 'sh ok': 62, 'sot ok': 61, 'fc ok': 58, 'fs ok': 60, 'yc ok': 62, 'min ok': 62, 'fc diverso': 4, 'fs diverso': 2, 'sot diverso': 1}
