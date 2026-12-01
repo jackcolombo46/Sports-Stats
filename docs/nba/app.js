@@ -36,8 +36,10 @@
         const a = inj.athlete || {};
         let id = a.id;
         if (!id) for (const l of a.links || []) { const m = /\/id\/(\d+)/.exec(l.href || ""); if (m) { id = m[1]; break; } }
+        const det = inj.details || {};
         out.push({ id: id ? String(id) : null, name: a.displayName,
-                   status: inj.status || (inj.type || {}).description, comment: inj.shortComment || "" });
+                   status: inj.status || (inj.type || {}).description, comment: inj.shortComment || "", date: inj.date,
+                   part: det.type, side: det.side, detail: det.detail, ret: det.returnDate, long: inj.longComment || "" });
       }
       return out.length ? out : null;
     } catch { return null; } finally { clearTimeout(t); }
@@ -649,6 +651,8 @@
       <button class="link" id="toCmp">Confronta con un'altra squadra →</button></div></div></div>
     ${BasketAdv.teamTiles(ctx, M, GM, tri)}
     ${Results.block(BasketAdv.allGames(ctx, M, GM, tri), { logo: (id, sz) => L(id, sz), name: id => (M.TEAM[id] || {}).name || id })}
+    ${Injuries.block({ players: ctx.teamPlayers(tri), injury: pid => ctx.injury(pid), name: pid => ctx.names.get(pid),
+        photo: (pid, n) => P(pid, n), note: "Fonte: ESPN. Il rientro previsto è una stima e può cambiare." })}
     ${rosterBlock(tri)}${out}
     ${BasketAdv.teamSection(ctx, M, GM, tri)}
     ${Absence.teamSection(ctx, ABS, tri, absent, playing)}`;
