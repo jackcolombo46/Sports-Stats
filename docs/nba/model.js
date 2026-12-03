@@ -31,7 +31,7 @@
   const SHOOT = ["FG2M", "FG2A", "FG3A", "FTM", "FTA"];
   const STATS = [...BASE, ...SHOOT];
   const ALL_STATS = [...BASE, "PRA", ...SHOOT];
-  const LABELS = { PTS: "Punti", REB: "Rimbalzi", AST: "Assist", FG3M: "Triple", STL: "Rubate",
+  const LABELS = { PTS: "Punti", REB: "Rimbalzi", AST: "Assist", FG3M: "Tiri da 3 realizzati", STL: "Rubate",
                    BLK: "Stoppate", TOV: "Palle perse", PRA: "Punti+Rimb+Ass",
                    FG2M: "Tiri da 2 segnati", FG2A: "Tiri da 2 tentati", FG3A: "Tiri da 3 tentati",
                    FTM: "Tiri liberi segnati", FTA: "Tiri liberi tentati" };

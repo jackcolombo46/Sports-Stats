@@ -11,7 +11,7 @@
   const state = { stat: { basket: "pts", soccer: "G" }, season: null };
   let CUR = null;              // configurazione della sezione mostrata
 
-  const BSTATS = [["pts", "Punti", "punti"], ["reb", "Rimbalzi", "rimbalzi"], ["ast", "Assist", "assist"], ["fg3m", "Triple", "triple"],
+  const BSTATS = [["pts", "Punti", "punti"], ["reb", "Rimbalzi", "rimbalzi"], ["ast", "Assist", "assist"], ["fg3m", "Tiri da 3 realizzati", "tiri da 3 realizzati"],
                   ["stl", "Rubate", "rubate"], ["blk", "Stoppate", "stoppate"], ["tov", "Palle perse", "palle perse"], ["min", "Minuti", "minuti"]];
   const SSTATS = [["G", "Gol", "gol"], ["SH", "Tiri", "tiri"], ["T", "Tiri in porta", "tiri in porta"], ["A", "Assist", "assist"],
                   ["F", "Falli commessi", "falli commessi"], ["W", "Falli subiti", "falli subiti"], ["Y", "Ammonizioni", "ammonizioni"]];
