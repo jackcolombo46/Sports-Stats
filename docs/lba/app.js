@@ -288,7 +288,7 @@
     if (live) body = `<div class="ghead"><span class="live">IN CORSO</span> ${live.home === tri ? "vs" : "@"} ${esc(live.home === tri ? live.away : live.home)}</div><div class="msg small">Carico il tabellino…</div>`;
     else if (last) body = `<div class="ghead">${esc(shortDate(last.date))} · ${last.home ? "vs" : "@"} ${esc(last.opp)}</div>${boxCells(last, avg)}`;
     else body = `<div class="msg small">Nessuna partita giocata nelle ultime stagioni.</div>`;
-    const avgLine = avg.n ? `<div class="avg">Media stagione (${avg.n} gare): <b>${avg.PTS.toFixed(1)}</b> pt · <b>${avg.REB.toFixed(1)}</b> rb · <b>${avg.AST.toFixed(1)}</b> as · <b>${avg.FG3M.toFixed(1)}</b> triple · ${avg.MIN.toFixed(0)} min</div>` : "";
+    const avgLine = avg.n ? `<div class="avg">Media stagione (${avg.n} gare): <b>${avg.PTS.toFixed(1)}</b> pt · <b>${avg.REB.toFixed(1)}</b> rb · <b>${avg.AST.toFixed(1)}</b> as · <b>${avg.FG3M.toFixed(1)}</b> da 3 · ${avg.MIN.toFixed(0)} min</div>` : "";
     const nextLine = next && !live ? `<div class="avg">Prossima: ${next.home ? "vs" : "@"} <b>${esc(next.opp)}</b> · ${esc(fmtDate(next.utc))}</div>` : "";
     return `<div class="card wcard" id="w-${w.id}">
       <div class="top"><div class="who">${P(w.id, ctx.names.get(w.id) || w.name, "m")}<div><span class="name">${esc(ctx.names.get(w.id) || w.name)}</span> <small class="tm">${tri ? L(tri, "s") : ""} ${esc(tri || "—")}</small>
@@ -339,8 +339,8 @@
   }
 
   /* proiezioni: linguette per gruppo, tabella riassuntiva, scheda della statistica scelta */
-  const PGROUPS = [["main", "Principali", ["PTS", "REB", "AST", "PRA", "FG3M"]], ["shoot", "Tiro", ["FG2M", "FG2A", "FG3A", "FTM", "FTA"]],
-                   ["other", "Altro", ["STL", "BLK", "TOV"]]];
+  const PGROUPS = [["main", "Principali", ["PTS", "REB", "AST", "PRA", "STL", "BLK", "TOV"]],
+                   ["shoot", "Tiro", ["FG2M", "FG2A", "FG3M", "FG3A", "FTM", "FTA"]]];
   const PSTATE = { g: "main", s: "PTS" };   // linguetta e statistica aperte (restano quando si cambia la soglia)
   function projSection(d) {
     const by = Object.fromEntries(d.stats.map(s => [s.stat, s]));
@@ -665,7 +665,7 @@
     if (!a || !b) return `<div class="msg">Scrivi o scegli due giocatori nei campi qui sopra (anche della stessa squadra).</div>`;
     if (a === b) return `<div class="msg">Scegli due giocatori diversi.</div>`;
     const S = [pside(a), pside(b)];
-    const ST = [["PTS", "Punti", 1], ["REB", "Rimbalzi", 1], ["AST", "Assist", 1], ["FG3M", "Triple", 1], ["STL", "Rubate", 1], ["BLK", "Stoppate", 1], ["TOV", "Palle perse", -1], ["PRA", "Punti+Rimb+Ass", 1],
+    const ST = [["PTS", "Punti", 1], ["REB", "Rimbalzi", 1], ["AST", "Assist", 1], ["FG3M", "Tiri da 3 realizzati", 1], ["STL", "Rubate", 1], ["BLK", "Stoppate", 1], ["TOV", "Palle perse", -1], ["PRA", "Punti+Rimb+Ass", 1],
       ["FG2M", "Tiri da 2 segnati", 1], ["FG2A", "Tiri da 2 tentati", 0], ["FG3A", "Tiri da 3 tentati", 0], ["FTM", "Tiri liberi segnati", 1], ["FTA", "Tiri liberi tentati", 0]];
     const metrics = [], vals = [{}, {}];
     const add = (key, label, group, fmt, dir, f) => { metrics.push({ key, label, group, fmt, dir }); S.forEach((x, i) => { vals[i][key] = f(x); }); };

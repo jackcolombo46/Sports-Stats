@@ -70,7 +70,7 @@
       m("pts36", "Ogni 36 minuti", "Punti", "n1", 1, per("pts")),
       m("reb36", "Ogni 36 minuti", "Rimbalzi", "n1", 1, per("reb")),
       m("ast36", "Ogni 36 minuti", "Assist", "n1", 1, per("ast")),
-      m("fg336", "Ogni 36 minuti", "Triple segnate", "n1", 1, per("fg3m")),
+      m("fg336", "Ogni 36 minuti", "Tiri da 3 realizzati", "n1", 1, per("fg3m")),
       m("stl36", "Ogni 36 minuti", "Rubate", "n1", 1, per("stl")),
       m("blk36", "Ogni 36 minuti", "Stoppate", "n1", 1, per("blk")),
       m("tov36", "Ogni 36 minuti", "Palle perse", "n1", -1, per("tov")),
