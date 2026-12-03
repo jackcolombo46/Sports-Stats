@@ -10,6 +10,11 @@
   const color = p => p >= .65 ? "var(--good)" : p >= .4 ? "var(--mid)" : "var(--bad)";
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const ord = n => n + "ª";
+  const fmtShort = utc => {
+    if (!utc) return "";
+    const t = new Date(utc), z = n => String(n).padStart(2, "0");
+    return `${["dom", "lun", "mar", "mer", "gio", "ven", "sab"][t.getDay()]} ${z(t.getDate())}/${z(t.getMonth() + 1)} · ${z(t.getHours())}:${z(t.getMinutes())}`;
+  };
   const fmtDate = utc => utc ? new Date(utc).toLocaleString("it-IT",
     { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) : "";
 
@@ -207,7 +212,8 @@
       if (mode === "player") {
         if (!selected) { if (suggList.length && $("#pq").value.trim()) return pick(0); $("#out").innerHTML = searchHome(); return bindRows(); }
         $("#out").innerHTML = renderPlayer(playerResult(selected.id));
-        $("#addw").onclick = () => { addWatch({ id: selected.id, name: selected.name }); $("#addw").textContent = "✓ tra gli osservati"; };
+        $("#addw").onclick = () => { addWatch({ id: selected.id, name: selected.name }); $("#addw").textContent = "✓ Osservato"; };
+        bindProj($("#out"));
         $("#toPcmp").onclick = () => openPlayerCompare(selected.id);
       } else {
         const t = $("#team").value;
@@ -317,19 +323,54 @@
   // ------------------------------------------------------------ render
   function matchupLine(teamTri, game, oppTri) {
     const where = game.home === false ? "@" : "vs";
-    const when = game.manual ? "avversario scelto a mano" : (game.live ? "IN CORSO · " : "") + fmtDate(game.utc);
+    const when = game.manual ? "avversario scelto a mano" : (game.live ? "IN CORSO · " : "") + fmtShort(game.utc);
     return `<div class="vs">${L(teamTri, "s")} ${esc(teamTri)} ${where} ${L(oppTri, "s")} <b>${esc(oppTri)}</b></div><div class="sub">${esc(when)}</div>`;
   }
 
+  /* quanto concede l'avversario: griglia compatta a due colonne (etichetta, differenza dalla media, posizione) */
   function oppChips(prof) {
-    const c = prof.allowed.map(a => {
-      const d = Math.round((a.factor - 1) * 100);
-      const cls = d > 0 ? "up" : d < 0 ? "dn" : "";
-      return `<span class="chip">${esc(a.label)}: <b class="${cls}">${d > 0 ? "+" : ""}${d}%</b> <small>(${ord(a.rank)})</small></span>`;
+    const cell = (label, rel, rank) => {
+      const d = Math.round((rel - 1) * 100), cls = d > 0 ? "up" : d < 0 ? "dn" : "";
+      return `<div><span>${esc(label)}</span><b class="${cls}">${d > 0 ? "+" : ""}${d}%</b><small>${ord(rank)}</small></div>`;
+    };
+    const SH = { FG2M: "Da 2 segnati", FG2A: "Da 2 tentati", FG3A: "Da 3 tentati", FTM: "Liberi segnati", FTA: "Liberi tentati", PRA: "P+R+A" };
+    const c = [cell("Ritmo", prof.pace.rel, prof.pace.rank), ...prof.allowed.map(a => cell(SH[a.stat] || a.label, a.factor, a.rank))];
+    return `<h3>Cosa concede ${esc(prof.team.name)} <small class="nt">(rispetto alla media EuroLega · 1ª = la più permissiva)</small></h3><div class="oppg">${c.join("")}</div>`;
+  }
+
+  /* proiezioni: linguette per gruppo, tabella riassuntiva, scheda della statistica scelta */
+  const PGROUPS = [["main", "Principali", ["PTS", "REB", "AST", "PRA", "FG3M"]], ["shoot", "Tiro", ["FG2M", "FG2A", "FG3A", "FTM", "FTA"]],
+                   ["other", "Altro", ["STL", "BLK", "TOV"]]];
+  const PSTATE = { g: "main", s: "PTS" };   // linguetta e statistica aperte (restano quando si cambia la soglia)
+  function projSection(d) {
+    const by = Object.fromEntries(d.stats.map(s => [s.stat, s]));
+    if (!by[PSTATE.s]) { PSTATE.g = "main"; PSTATE.s = "PTS"; }
+    const segs = PGROUPS.map(([id, l]) => `<button class="pseg${id === PSTATE.g ? " on" : ""}" data-pg="${id}">${l}</button>`).join("");
+    const rows = PGROUPS.map(([id, , keys]) => keys.filter(k => by[k]).map(k => {
+      const s = by[k];
+      return `<tr class="prow${id !== PSTATE.g ? " hidden" : ""}${k === PSTATE.s ? " sel" : ""}" data-pg="${id}" data-ps="${k}"><td>${esc(s.label)}</td><td class="pv">${s.proj}</td>
+        <td>${s.likely ? `<span class="pl">≥${s.likely.line}</span> <small>${pct(s.likely.prob)}</small>` : `<small>–</small>`}</td><td class="pm">${s.l10_avg ?? "–"}</td></tr>`;
+    }).join("")).join("");
+    const cards = d.stats.map(s => `<div class="pcard${s.stat === PSTATE.s ? "" : " hidden"}" data-pc="${s.stat}">${statCard(s, d)}</div>`).join("");
+    return `<div class="psegs">${segs}</div>
+      <table class="ptab"><tr><th>Statistica</th><th>Attesa</th><th>Probabile</th><th>L10</th></tr>${rows}</table>
+      <p class="phint">Tocca una riga per vedere soglie e grafico.</p>${cards}`;
+  }
+  function bindProj(root) {
+    const show = k => {
+      PSTATE.s = k;
+      root.querySelectorAll(".prow").forEach(r => r.classList.toggle("sel", r.dataset.ps === k));
+      root.querySelectorAll(".pcard").forEach(c => c.classList.toggle("hidden", c.dataset.pc !== k));
+    };
+    root.querySelectorAll(".pseg").forEach(b => b.onclick = () => {
+      PSTATE.g = b.dataset.pg;
+      root.querySelectorAll(".pseg").forEach(x => x.classList.toggle("on", x === b));
+      const rows = [...root.querySelectorAll(".prow")];
+      rows.forEach(r => r.classList.toggle("hidden", r.dataset.pg !== b.dataset.pg));
+      const first = rows.find(r => r.dataset.pg === b.dataset.pg);
+      if (first) show(first.dataset.ps);
     });
-    const pd = Math.round((prof.pace.rel - 1) * 100);
-    c.unshift(`<span class="chip">Ritmo: <b class="${pd > 0 ? "up" : pd < 0 ? "dn" : ""}">${pd > 0 ? "+" : ""}${pd}%</b> <small>(${ord(prof.pace.rank)})</small></span>`);
-    return `<h3>Cosa concede ${L(prof.team.tri, "s")} ${esc(prof.team.name)} rispetto alla media EuroLeague <small class="nt">(1ª = la più permissiva)</small></h3><div class="opp">${c.join("")}</div>`;
+    root.querySelectorAll(".prow").forEach(r => r.onclick = () => show(r.dataset.ps));
   }
 
   function statCard(s, d) {
@@ -370,10 +411,10 @@
       : `<tr><td colspan="11" style="color:var(--muted)">Nessun precedente nelle ultime stagioni</td></tr>`;
     return `
     <div class="hero">
-      <div class="idt">${P(d.player.id, d.player.name, "l")}<div><h2>${esc(d.player.name)}</h2><div class="sub">${L(d.player.team.tri, "s")} ${esc(d.player.team.name)}
-        <button class="link" id="addw" data-id="${d.player.id}">${watch.some(w => w.id === d.player.id) ? "✓ tra gli osservati" : "+ Osserva"}</button>
-        <button class="link" id="toPcmp">⇄ Confronta</button></div>
-        ${matchupLine(d.player.team.tri, d.game, d.opponent.tri)}</div></div>
+      <div class="idt">${P(d.player.id, d.player.name, "l")}<div><h2>${esc(d.player.name)}</h2><div class="sub">${L(d.player.team.tri, "s")} ${esc(d.player.team.name)}</div>
+        ${matchupLine(d.player.team.tri, d.game, d.opponent.tri)}
+        <div class="hbtn"><button class="pill" id="addw" data-id="${d.player.id}">${watch.some(w => w.id === d.player.id) ? "✓ Osservato" : "+ Osserva"}</button>
+        <button class="pill" id="toPcmp">⇄ Confronta</button></div></div></div>
       <div class="kpis">
         <div class="kpi"><b>${d.minutes}</b><span>minuti attesi</span></div>
         <div class="kpi"><b>${d.games.season}</b><span>gare stagione</span></div>
@@ -381,7 +422,7 @@
       </div>
     </div>${w}
     <h3>Proiezioni contro ${esc(d.opponent.name)}</h3>
-    <div class="grid">${d.stats.map(s => statCard(s, d)).join("")}</div>
+    ${projSection(d)}
     ${oppChips(d.opp_profile)}
     <div class="two">
       <div><h3>Ultime 10 partite <small class="nt">(tiri: segnati/tentati)</small></h3><div class="scroll"><table><tr><th>Data</th><th>Avv.</th><th>Min</th><th>Pt</th><th>Rb</th><th>As</th><th title="palle recuperate">PR</th><th title="stoppate">St</th><th title="palle perse">PP</th>${shotHead}</tr>${recent}</table></div></div>
@@ -477,7 +518,7 @@
 
 
   // ------------------------------------------------------------ occasioni (previsioni più probabili della prossima giornata)
-  const PICK_MIN = { PTS: 10, REB: 4, AST: 3, FG3M: 2, STL: 1, BLK: 1, TOV: 2, PRA: 15 };   // soglie minime (sotto sono previsioni banali)
+  const PICK_MIN = { PTS: 10, REB: 4, AST: 3, FG3M: 2, STL: 1, BLK: 1, TOV: 2, PRA: 15, FG2M: 2, FG2A: 4, FG3A: 3, FTM: 2, FTA: 2 };   // soglie minime (sotto sono previsioni banali)
   let BT = null;   // verifica del modello (data/backtest.json), caricata senza far aspettare l'app
   function picksCfg() {
     return {
@@ -548,12 +589,13 @@
   }
 
   // ------------------------------------------------------------ andamento (grafici) e confronto fra giocatori
-  const STATV = s => g => s === "PRA" ? g.pts + g.reb + g.ast : +g[{ PTS: "pts", REB: "reb", AST: "ast", FG3M: "fg3m", STL: "stl", BLK: "blk", TOV: "tov" }[s]] || 0;
+  const STATV = s => g => { const v = M.statVal(g, s); return Number.isFinite(v) ? v : 0; };
+  const hasStat = s => g => Number.isFinite(M.statVal(g, s));
   const oppAbbr = o => o, oppName = o => o, teamLbl = tri => tri || "—";
   let TREND = null;   // grafico da disegnare dopo aver messo la pagina (vedi run)
   function trendPoints(pid, s, n) {
     const f = STATV(s);
-    return (ctx.playerLogs.get(pid) || []).filter(g => g.min > 0).slice(0, n).reverse().map(g => {
+    return (ctx.playerLogs.get(pid) || []).filter(g => g.min > 0 && hasStat(s)(g)).slice(0, n).reverse().map(g => {
       const v = f(g);
       return { v, label: oppAbbr(g.opp), old: g.season !== ctx.season,
                title: `${g.date.split("-").reverse().join("/")} ${g.home ? "vs" : "@"} ${oppName(g.opp)}: ${v} (${Math.round(g.min)}')` };
@@ -623,7 +665,8 @@
     if (!a || !b) return `<div class="msg">Scrivi o scegli due giocatori nei campi qui sopra (anche della stessa squadra).</div>`;
     if (a === b) return `<div class="msg">Scegli due giocatori diversi.</div>`;
     const S = [pside(a), pside(b)];
-    const ST = [["PTS", "Punti", 1], ["REB", "Rimbalzi", 1], ["AST", "Assist", 1], ["FG3M", "Triple", 1], ["STL", "Rubate", 1], ["BLK", "Stoppate", 1], ["TOV", "Palle perse", -1], ["PRA", "Punti+Rimb+Ass", 1]];
+    const ST = [["PTS", "Punti", 1], ["REB", "Rimbalzi", 1], ["AST", "Assist", 1], ["FG3M", "Triple", 1], ["STL", "Rubate", 1], ["BLK", "Stoppate", 1], ["TOV", "Palle perse", -1], ["PRA", "Punti+Rimb+Ass", 1],
+      ["FG2M", "Tiri da 2 segnati", 1], ["FG2A", "Tiri da 2 tentati", 0], ["FG3A", "Tiri da 3 tentati", 0], ["FTM", "Tiri liberi segnati", 1], ["FTA", "Tiri liberi tentati", 0]];
     const metrics = [], vals = [{}, {}];
     const add = (key, label, group, fmt, dir, f) => { metrics.push({ key, label, group, fmt, dir }); S.forEach((x, i) => { vals[i][key] = f(x); }); };
     add("pmin", "Minuti attesi", "Prossima partita (proiezione)", "n1", 0, x => (x.pr ? x.pr.minutes : null));
@@ -631,8 +674,8 @@
     const avg = (list, f) => (list.length ? list.reduce((t, g) => t + f(g), 0) / list.length : null);
     add("sgp", "Partite", "Media stagione", "n0", 0, x => x.cur.length);
     add("smin", "Minuti", "Media stagione", "n1", 0, x => avg(x.cur, g => g.min));
-    for (const [k, l, d] of ST) add("s" + k, l, "Media stagione", "n1", d, x => avg(x.cur, STATV(k)));
-    for (const [k, l, d] of ST) add("l" + k, l, "Ultime 10 partite", "n1", d, x => avg(x.l10, STATV(k)));
+    for (const [k, l, d] of ST) add("s" + k, l, "Media stagione", "n1", d, x => avg(x.cur.filter(hasStat(k)), STATV(k)));
+    for (const [k, l, d] of ST) add("l" + k, l, "Ultime 10 partite", "n1", d, x => avg(x.l10.filter(hasStat(k)), STATV(k)));
     const AV = S.map(x => BasketAdv.playerVals(ctx, M, GM, x.pid));
     for (const m of AV[0].metrics) { metrics.push({ ...m, key: "a" + m.key, group: "Avanzate (stagione)" }); AV.forEach((av, i) => { vals[i]["a" + m.key] = av.vals[m.key]; }); }
 
