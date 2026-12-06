@@ -11,3 +11,11 @@ seriea: 178 giornate, 514 partite in 7s; occasioni giocatori 1183 (previste 0.72
 seriea 2026-27: 1 partite nuove, 0 da fare
 fatto in 0s · partite 1 · errori 0
 confronto con i tabellini: {'gol ok': 32, 'ast ok': 32, 'sh ok': 31, 'sot ok': 31, 'fc ok': 31, 'fs ok': 32, 'yc ok': 32, 'min ok': 32, 'sh diverso': 1, 'sot diverso': 1, 'fc diverso': 1}
+Competizione ita.1 -> docs/seriea/data
+Stagione 2026-27: controllo le partite dal 2026-12-02 al 2026-12-06
+Stagione 2026-27: 0 partite nuove
+Foto Serie A (fantacalcio.it): 515 giocatori su 590 in elenco; non abbinati 73: ['ahanor (atalanta)', 'djimsiti (atalanta)', 'vismara (atalanta)', 'dallinga (bologna)', 'albarracin (cagliari)', 'borrelli (cagliari)', 'ciocci (cagliari)', 'mutandwa (cagliari)', 'prati (cagliari)', 'raterink (cagliari)', 'zappa (cagliari)', 'azon (como)', 'cuenca-a (como)', 'kuhn (como)', 'morata (como)']
+Indisponibili Serie A (fantacalcio.it): 69 giocatori; giocatori non trovati in rosa: 2 ['Ostigard (Genoa)', 'Terracciano (Milan)']
+  Understat (dati): Expecting value: line 1 column 1 (char 0)
+ATTENZIONE Understat: dati delle squadre non trovati nella pagina
+Fatto: 2026-12-06T01:01:38Z 7 file, 26 partite in calendario, 665 giocatori in rosa
