@@ -6,16 +6,7 @@ Formazioni UEFA: 0 partite nuove, 2063 giocatori in archivio
 Foto UEFA: 935 giocatori su 1203 nelle rose
 Indisponibili (regola ultime partite): 78 assenti, 3 in dubbio
 Understat: competizione non coperta, si usa solo l'xG di ESPN
-Fatto: 2026-12-07T01:22:26Z 5 file, 36 partite in calendario, 1203 giocatori in rosa
+Fatto: 2026-12-07T03:45:24Z 5 file, 36 partite in calendario, 1203 giocatori in rosa
 ucl: 44 giornate, 279 partite in 2s; occasioni giocatori 756 (previste 0.728, riuscite 0.734); squadre 1404 (previste 0.75, riuscite 0.708)
 fatto in 0s · partite 0 · errori 0
 confronto con i tabellini: {}
-Competizione uefa.champions -> docs/ucl/data
-Stagione 2026-27: controllo le partite dal 2026-11-22 al 2026-12-07
-Stagione 2026-27: 0 partite nuove
-Foto dalla Serie A: 96 giocatori
-Formazioni UEFA: 0 partite nuove, 2063 giocatori in archivio
-Foto UEFA: 935 giocatori su 1203 nelle rose
-Indisponibili (regola ultime partite): 78 assenti, 3 in dubbio
-Understat: competizione non coperta, si usa solo l'xG di ESPN
-Fatto: 2026-12-07T01:23:27Z 5 file, 36 partite in calendario, 1203 giocatori in rosa
