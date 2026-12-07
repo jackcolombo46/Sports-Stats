@@ -1,16 +1,10 @@
 Campionati di regular season: {2024: 567, 2025: 596, 2026: 602}
-Stagione 2026-27: 240 partite in calendario, 6 nuove da scaricare
-Calendario: aggiorno 25 partite
-Immagini: 21 loghi, 463 foto; campi trovati: ['giocatore:player_p_key', 'squadra:home_logo_key', 'squadra:v_logo_key']
-Immagini: archivio https://lba-media.s3.eu-south-1.amazonaws.com
-Fatto: 2026-12-06T19:10:18Z 6 file, 25 partite in calendario, 216 giocatori, 16 squadre
-lba: 94 giornate, 288 partite in 6s; occasioni giocatori 18983 (previste 0.785, riuscite 0.775); squadre 1742 (previste 0.768, riuscite 0.772)
-lba 2026-27: 5 partite nuove, 0 da fare
-fatto in 9s · partite 5 · errori 0
-confronto con i tabellini: {'pts ok': 100, 'reb ok': 100, 'ast ok': 100, 'stl ok': 100, 'blk ok': 100, 'tov ok': 100, 'fg3m ok': 100, 'min diverso': 5, 'min ok': 95}
-Campionati di regular season: {2024: 567, 2025: 596, 2026: 602}
 Stagione 2026-27: 240 partite in calendario, 1 nuove da scaricare
 Calendario: aggiorno 25 partite
 Immagini: 21 loghi, 463 foto; campi trovati: ['giocatore:player_p_key', 'squadra:home_logo_key', 'squadra:v_logo_key']
 Immagini: archivio https://lba-media.s3.eu-south-1.amazonaws.com
-Fatto: 2026-12-06T19:11:55Z 6 file, 25 partite in calendario, 216 giocatori, 16 squadre
+Fatto: 2026-12-07T01:49:19Z 6 file, 25 partite in calendario, 217 giocatori, 16 squadre
+lba: 94 giornate, 289 partite in 7s; occasioni giocatori 19051 (previste 0.785, riuscite 0.775); squadre 1748 (previste 0.768, riuscite 0.771)
+lba 2026-27: 1 partite nuove, 0 da fare
+fatto in 1s · partite 1 · errori 0
+confronto con i tabellini: {'pts ok': 18, 'reb ok': 18, 'ast ok': 18, 'stl ok': 18, 'blk ok': 18, 'tov ok': 18, 'fg3m ok': 18, 'min ok': 18}
