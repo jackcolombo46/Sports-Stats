@@ -12,3 +12,12 @@ ucl: 45 giornate, 288 partite in 2s; occasioni giocatori 779 (previste 0.729, ri
 ucl 2026-27: 7 partite nuove, 0 da fare
 fatto in 1s · partite 7 · errori 0
 confronto con i tabellini: {'gol ok': 214, 'ast ok': 214, 'sh ok': 213, 'sot ok': 211, 'fc ok': 197, 'fs ok': 214, 'yc ok': 213, 'min ok': 212, 'fc diverso': 17, 'sot diverso': 3, 'min diverso': 2, 'sh diverso': 1, 'yc diverso': 1}
+Competizione uefa.champions -> docs/ucl/data
+Stagione 2026-27: controllo le partite dal 2026-12-05 al 2026-12-09
+Stagione 2026-27: 0 partite nuove
+Foto dalla Serie A: 96 giocatori
+Formazioni UEFA: 0 partite nuove, 2068 giocatori in archivio
+Foto UEFA: 940 giocatori su 1205 nelle rose
+Indisponibili (regola ultime partite): 77 assenti, 3 in dubbio
+Understat: competizione non coperta, si usa solo l'xG di ESPN
+Fatto: 2026-12-09T04:12:35Z 6 file, 45 partite in calendario, 1205 giocatori in rosa
