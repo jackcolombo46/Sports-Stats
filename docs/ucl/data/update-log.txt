@@ -1,23 +1,14 @@
 Competizione uefa.champions -> docs/ucl/data
-Stagione 2026-27: controllo le partite dal 2026-11-22 al 2026-12-08
-Stagione 2026-27: 2 partite nuove
+Stagione 2026-27: controllo le partite dal 2026-12-05 al 2026-12-09
+Stagione 2026-27: 7 partite nuove
   statistiche di squadra ESPN: accurateCrosses, accurateLongBalls, accuratePasses, blockedShots, crossPct, effectiveClearance, effectiveTackles, foulsCommitted, interceptions, longballPct, offsides, passPct, penaltyKickGoals, penaltyKickShots, possessionPct, redCards, saves, shotPct, shotsOnTarget, tacklePct, totalClearance, totalCrosses, totalLongBalls, totalPasses, totalShots, totalTackles, wonCorners, yellowCards
 Foto dalla Serie A: 96 giocatori
-Formazioni UEFA: 2 partite nuove, 2064 giocatori in archivio
-Foto UEFA: 936 giocatori su 1205 nelle rose
-Indisponibili (regola ultime partite): 75 assenti, 5 in dubbio
+Formazioni UEFA: 7 partite nuove, 2068 giocatori in archivio
+Foto UEFA: 940 giocatori su 1205 nelle rose
+Indisponibili (regola ultime partite): 77 assenti, 3 in dubbio
 Understat: competizione non coperta, si usa solo l'xG di ESPN
-Fatto: 2026-12-08T21:24:22Z 6 file, 52 partite in calendario, 1205 giocatori in rosa
-ucl: 45 giornate, 281 partite in 2s; occasioni giocatori 759 (previste 0.728, riuscite 0.735); squadre 1416 (previste 0.749, riuscite 0.709)
-ucl 2026-27: 2 partite nuove, 0 da fare
-fatto in 1s · partite 2 · errori 0
-confronto con i tabellini: {'gol ok': 62, 'ast ok': 62, 'sh ok': 62, 'sot ok': 60, 'fc ok': 59, 'fs ok': 62, 'yc ok': 61, 'min ok': 62, 'fc diverso': 3, 'sot diverso': 2, 'yc diverso': 1}
-Competizione uefa.champions -> docs/ucl/data
-Stagione 2026-27: controllo le partite dal 2026-12-05 al 2026-12-08
-Stagione 2026-27: 0 partite nuove
-Foto dalla Serie A: 96 giocatori
-Formazioni UEFA: 0 partite nuove, 2064 giocatori in archivio
-Foto UEFA: 936 giocatori su 1205 nelle rose
-Indisponibili (regola ultime partite): 75 assenti, 5 in dubbio
-Understat: competizione non coperta, si usa solo l'xG di ESPN
-Fatto: 2026-12-08T21:25:10Z 6 file, 52 partite in calendario, 1205 giocatori in rosa
+Fatto: 2026-12-09T04:12:04Z 6 file, 45 partite in calendario, 1205 giocatori in rosa
+ucl: 45 giornate, 288 partite in 2s; occasioni giocatori 779 (previste 0.729, riuscite 0.738); squadre 1450 (previste 0.75, riuscite 0.708)
+ucl 2026-27: 7 partite nuove, 0 da fare
+fatto in 1s · partite 7 · errori 0
+confronto con i tabellini: {'gol ok': 214, 'ast ok': 214, 'sh ok': 213, 'sot ok': 211, 'fc ok': 197, 'fs ok': 214, 'yc ok': 213, 'min ok': 212, 'fc diverso': 17, 'sot diverso': 3, 'min diverso': 2, 'sh diverso': 1, 'yc diverso': 1}
