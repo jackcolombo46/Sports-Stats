@@ -12,3 +12,12 @@ uel: 28 giornate, 297 partite in 2s; occasioni giocatori 541 (previste 0.735, ri
 uel 2026-27: 18 partite nuove, 0 da fare
 fatto in 5s · partite 18 · errori 0
 confronto con i tabellini: {'gol ok': 563, 'ast ok': 563, 'sh ok': 560, 'sot ok': 554, 'fc ok': 524, 'fs ok': 557, 'yc ok': 561, 'min ok': 560, 'fc diverso': 39, 'sot diverso': 9, 'fs diverso': 6, 'yc diverso': 2, 'evento senza giocatore': 1, 'sh diverso': 3, 'min diverso': 3}
+Competizione uefa.europa -> docs/uel/data
+Stagione 2026-27: controllo le partite dal 2026-12-07 al 2026-12-11
+Stagione 2026-27: 0 partite nuove
+Foto dalla Serie A: 52 giocatori
+Formazioni UEFA: 0 partite nuove, 1998 giocatori in archivio
+Foto UEFA: 956 giocatori su 1202 nelle rose
+Indisponibili (regola ultime partite): 87 assenti, 4 in dubbio
+Understat: competizione non coperta, si usa solo l'xG di ESPN
+Fatto: 2026-12-11T02:52:54Z 6 file, 36 partite in calendario, 1202 giocatori in rosa
