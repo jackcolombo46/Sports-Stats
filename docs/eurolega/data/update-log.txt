@@ -7,3 +7,8 @@ eurolega: 137 giornate, 562 partite in 15s; occasioni giocatori 34986 (previste 
 eurolega 2026-27: 4 partite nuove, 0 da fare
 fatto in 2s · partite 4 · errori 0
 confronto con i tabellini: {'pts ok': 90, 'reb ok': 90, 'ast ok': 90, 'stl ok': 90, 'blk ok': 90, 'tov ok': 90, 'fg3m ok': 90, 'min ok': 90}
+Stagione 2026-27: 380 partite in calendario, 0 nuove da scaricare
+Foto: 3 giocatori
+Foto dalle rose: 0 nuove
+Foto: lette 40 partite, 340 giocatori con foto
+Fatto: 2026-12-12T04:29:44Z 6 file, 40 partite in calendario, 307 giocatori, 20 squadre
