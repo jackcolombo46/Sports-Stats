@@ -1,9 +1,7 @@
-Stagione 2026-27: controllo le partite dal 2026-12-10 al 2026-12-14
-Stagione 2026-27: 0 partite nuove
-Fatto: 2026-12-14T08:37:44Z 5 file, 112 partite in calendario
-nba: 217 giornate, 1601 partite in 63s; occasioni giocatori 72708 (previste 0.78, riuscite 0.763); squadre 10125 (previste 0.76, riuscite 0.751)
-fatto in 0s · partite 0 · errori 0
-confronto con i tabellini: {}
-Stagione 2026-27: controllo le partite dal 2026-12-10 al 2026-12-14
-Stagione 2026-27: 0 partite nuove
-Fatto: 2026-12-14T08:38:52Z 5 file, 112 partite in calendario
+Stagione 2026-27: controllo le partite dal 2026-12-10 al 2026-12-15
+Stagione 2026-27: 7 partite nuove
+Fatto: 2026-12-15T03:45:15Z 5 file, 114 partite in calendario
+nba: 218 giornate, 1608 partite in 56s; occasioni giocatori 73003 (previste 0.78, riuscite 0.763); squadre 10171 (previste 0.76, riuscite 0.752)
+nba 2026-27: 7 partite nuove, 0 da fare
+fatto in 1s · partite 7 · errori 0
+confronto con i tabellini: {'pts ok': 159, 'reb ok': 159, 'ast ok': 158, 'stl ok': 159, 'blk ok': 159, 'tov ok': 149, 'fg3m ok': 159, 'min ok': 159, 'tov diverso': 10, 'ast diverso': 1}
