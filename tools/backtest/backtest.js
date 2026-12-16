@@ -50,9 +50,9 @@ const out = { sport: SPORT, generated_at: new Date().toISOString(), seasons: tar
 const add = (b, p, hit) => { b.n++; b.p += p; b.hit += hit ? 1 : 0; };
 const binOf = (calib, p) => calib[Math.min(9, Math.floor(p * 10))];
 const MIN_LINE = {
-  nba: { PTS: 10, REB: 4, AST: 4, FG3M: 2, STL: 1, BLK: 1, TOV: 2, PRA: 20, FG2M: 3, FG2A: 6, FG3A: 4, FTM: 3, FTA: 3 },
-  lba: { PTS: 10, REB: 4, AST: 3, FG3M: 2, STL: 1, BLK: 1, TOV: 2, PRA: 15 },
-  eurolega: { PTS: 10, REB: 4, AST: 3, FG3M: 2, STL: 1, BLK: 1, TOV: 2, PRA: 15 },
+  nba: { PTS: 10, REB: 4, AST: 4, FG3M: 2, STL: 1, BLK: 1, TOV: 2, PRA: 20, FG2M: 3, FG2A: 6, FG3A: 4, FTM: 3, FTA: 3, AR: 8, FGM: 4, FGA: 8 },
+  lba: { PTS: 10, REB: 4, AST: 3, FG3M: 2, STL: 1, BLK: 1, TOV: 2, PRA: 15, AR: 6, FGM: 3, FGA: 6 },
+  eurolega: { PTS: 10, REB: 4, AST: 3, FG3M: 2, STL: 1, BLK: 1, TOV: 2, PRA: 15, AR: 6, FGM: 3, FGA: 6 },
   seriea: { SH: 2, FC: 2, FS: 2, SV: 2 }, ucl: { SH: 2, FC: 2, FS: 2, SV: 2 },
   epl: { SH: 2, FC: 2, FS: 2, SV: 2 }, uel: { SH: 2, FC: 2, FS: 2, SV: 2 },
 }[SPORT];

@@ -27,11 +27,14 @@
 
   const BASE = ["PTS", "REB", "AST", "FG3M", "STL", "BLK", "TOV"];
   // tiri (numero, non percentuale): da 2 = tiri dal campo meno quelli da 3
-  const SHOOT = ["FG2M", "FG2A", "FG3A", "FTM", "FTA"];
+  const SHOOT = ["FGM", "FGA", "FG2M", "FG2A", "FG3A", "FTM", "FTA"];   // FGM/FGA: tiri dal campo (da 2 + da 3, senza liberi)
   const STATS = [...BASE, ...SHOOT];
-  const ALL_STATS = [...BASE, "PRA", ...SHOOT];
+  // somme di altre statistiche: la proiezione è la somma delle proiezioni
+  const COMBO = { PRA: ["PTS", "REB", "AST"], AR: ["REB", "AST"] };
+  const ALL_STATS = [...BASE, "PRA", "AR", ...SHOOT];
   const LABELS = { PTS: "Punti", REB: "Rimbalzi", AST: "Assist", FG3M: "Tiri da 3 realizzati", STL: "Rubate",
-                   BLK: "Stoppate", TOV: "Palle perse", PRA: "Punti+Rimb+Ass",
+                   BLK: "Stoppate", TOV: "Palle perse", PRA: "Punti+Rimb+Ass", AR: "Assist+Rimbalzi",
+                   FGM: "Tiri totali realizzati", FGA: "Tiri totali tentati",
                    FG2M: "Tiri da 2 segnati", FG2A: "Tiri da 2 tentati", FG3A: "Tiri da 3 tentati",
                    FTM: "Tiri liberi segnati", FTA: "Tiri liberi tentati" };
   const LINES = {
@@ -40,6 +43,8 @@
     BLK: [1, 2, 3, 4], TOV: [1, 2, 3, 4, 5, 6], PRA: [10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60],
     FG2M: [1, 2, 3, 4, 5, 6, 7, 8, 10], FG2A: [2, 3, 4, 5, 6, 8, 10, 12, 14],
     FG3A: [1, 2, 3, 4, 5, 6, 7, 8, 10], FTM: [1, 2, 3, 4, 5, 6, 8, 10], FTA: [1, 2, 3, 4, 5, 6, 8, 10, 12],
+    AR: [3, 4, 5, 6, 8, 10, 12, 14, 16, 18, 20, 25], FGM: [2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14],
+    FGA: [3, 4, 5, 6, 8, 10, 12, 14, 16, 18, 20, 25],
   };
   const SHRINK_GAMES = 12, PREV_SEASON_REGRESS = 0.5, RATE_HALF_LIFE = 20, MIN_HALF_LIFE = 4;
   /* Taratura LBA (vedi tools/backtest): i giocatori hanno poche partite, quindi le stime individuali sono incerte.
@@ -54,8 +59,8 @@
   // spento: nessun miglioramento nella verifica (LBA non pubblica gli infortuni, le assenze andrebbero indovinate)
   const ABS = Object.assign({ ON: false, K: 50, MISSED: 2, ROLE: 18 }, (root.MODEL_PARAMS || {}).ABS || {});
   const KEY = { PTS: "pts", REB: "reb", AST: "ast", FG3M: "fg3m", STL: "stl", BLK: "blk", TOV: "tov",
-                FG3A: "fg3a", FTM: "ftm", FTA: "fta" };
-  const DERIVED = { PRA: g => g.pts + g.reb + g.ast, FG2M: g => g.fgm - g.fg3m, FG2A: g => g.fga - g.fg3a };
+                FG3A: "fg3a", FTM: "ftm", FTA: "fta", FGM: "fgm", FGA: "fga" };
+  const DERIVED = { PRA: g => g.pts + g.reb + g.ast, AR: g => g.reb + g.ast, FG2M: g => g.fgm - g.fg3m, FG2A: g => g.fga - g.fg3a };
 
   const norm = s => (s || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
   // NaN se la partita non ha il dato (partite scaricate prima dei tiri segnati/tentati)
@@ -329,7 +334,7 @@
         const hs = has(s), h2hS = h2h.filter(hs), l10S = last10.filter(hs), sampleS = sample.filter(hs);
         const h2hMinS = h2hS.reduce((a, g) => a + g.min, 0);
         const base = rate[s] * minutes * paceF;
-        const muModel = s === "PRA" ? proj.PTS.model + proj.REB.model + proj.AST.model : base * op.f[s];
+        const muModel = COMBO[s] ? COMBO[s].reduce((a, k) => a + proj[k].model, 0) : base * op.f[s];
         let mu = muModel, h2hAvg = null;
         if (h2hS.length && h2hMinS > 0) {
           const h2hRate = h2hS.reduce((a, g) => a + statVal(g, s), 0) / h2hMinS;
@@ -337,8 +342,8 @@
           mu = (1 - w) * muModel + w * h2hRate * minutes * paceF;
           h2hAvg = avg(h2h, s);
         }
-        if (adj && s !== "PRA" && Number.isFinite(adj[s])) mu = Math.max(mu * 0.25, mu + adj[s]);   // assenze dei compagni
-        if (s === "PRA") mu = proj.PTS.mu + proj.REB.mu + proj.AST.mu;
+        if (adj && !COMBO[s] && Number.isFinite(adj[s])) mu = Math.max(mu * 0.25, mu + adj[s]);   // assenze dei compagni
+        if (COMBO[s]) mu = COMBO[s].reduce((a, k) => a + proj[k].mu, 0);
         proj[s] = { model: muModel, mu };
 
         const vals = sampleS.map(g => statVal(g, s));
@@ -364,8 +369,8 @@
           prev_avg: avg(prev, s) != null ? r1(avg(prev, s)) : null,
           l10_avg: l10S.length ? r1(avg(last10, s)) : null,
           h2h_avg: h2hAvg != null ? r1(h2hAvg) : null,
-          opp_factor: s !== "PRA" ? r3(op.f[s]) : null,
-          opp_rank: s !== "PRA" ? this._ranks[opp + "|" + s] : null,
+          opp_factor: !COMBO[s] ? r3(op.f[s]) : null,
+          opp_rank: !COMBO[s] ? this._ranks[opp + "|" + s] : null,
           likely: ll ? { line: ll[0], prob: r3(ll[1]) } : null,
           lines,
         });

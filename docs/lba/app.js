@@ -333,14 +333,14 @@
       const d = Math.round((rel - 1) * 100), cls = d > 0 ? "up" : d < 0 ? "dn" : "";
       return `<div><span>${esc(label)}</span><b class="${cls}">${d > 0 ? "+" : ""}${d}%</b><small>${ord(rank)}</small></div>`;
     };
-    const SH = { FG2M: "Da 2 segnati", FG2A: "Da 2 tentati", FG3A: "Da 3 tentati", FTM: "Liberi segnati", FTA: "Liberi tentati", PRA: "P+R+A" };
+    const SH = { FG2M: "Da 2 segnati", FG2A: "Da 2 tentati", FG3A: "Da 3 tentati", FTM: "Liberi segnati", FTA: "Liberi tentati", PRA: "P+R+A", FGM: "Tiri realizzati", FGA: "Tiri tentati" };
     const c = [cell("Ritmo", prof.pace.rel, prof.pace.rank), ...prof.allowed.map(a => cell(SH[a.stat] || a.label, a.factor, a.rank))];
     return `<h3>Cosa concede ${esc(prof.team.name)} <small class="nt">(rispetto alla media LBA · 1ª = la più permissiva)</small></h3><div class="oppg">${c.join("")}</div>`;
   }
 
   /* proiezioni: linguette per gruppo, tabella riassuntiva, scheda della statistica scelta */
-  const PGROUPS = [["main", "Principali", ["PTS", "REB", "AST", "PRA", "STL", "BLK", "TOV"]],
-                   ["shoot", "Tiro", ["FG2M", "FG2A", "FG3M", "FG3A", "FTM", "FTA"]]];
+  const PGROUPS = [["main", "Principali", ["PTS", "REB", "AST", "PRA", "AR", "STL", "BLK", "TOV"]],
+                   ["shoot", "Tiro", ["FGM", "FGA", "FG2M", "FG2A", "FG3M", "FG3A", "FTM", "FTA"]]];
   const PSTATE = { g: "main", s: "PTS" };   // linguetta e statistica aperte (restano quando si cambia la soglia)
   function projSection(d) {
     const by = Object.fromEntries(d.stats.map(s => [s.stat, s]));
@@ -518,7 +518,7 @@
 
 
   // ------------------------------------------------------------ occasioni (previsioni più probabili della prossima giornata)
-  const PICK_MIN = { PTS: 10, REB: 4, AST: 3, FG3M: 2, STL: 1, BLK: 1, TOV: 2, PRA: 15, FG2M: 2, FG2A: 4, FG3A: 3, FTM: 2, FTA: 2 };   // soglie minime (sotto sono previsioni banali)
+  const PICK_MIN = { PTS: 10, REB: 4, AST: 3, FG3M: 2, STL: 1, BLK: 1, TOV: 2, PRA: 15, FG2M: 2, FG2A: 4, FG3A: 3, FTM: 2, FTA: 2, AR: 6, FGM: 3, FGA: 6 };   // soglie minime (sotto sono previsioni banali)
   let BT = null;   // verifica del modello (data/backtest.json), caricata senza far aspettare l'app
   function picksCfg() {
     return {
@@ -665,8 +665,8 @@
     if (!a || !b) return `<div class="msg">Scrivi o scegli due giocatori nei campi qui sopra (anche della stessa squadra).</div>`;
     if (a === b) return `<div class="msg">Scegli due giocatori diversi.</div>`;
     const S = [pside(a), pside(b)];
-    const ST = [["PTS", "Punti", 1], ["REB", "Rimbalzi", 1], ["AST", "Assist", 1], ["FG3M", "Tiri da 3 realizzati", 1], ["STL", "Rubate", 1], ["BLK", "Stoppate", 1], ["TOV", "Palle perse", -1], ["PRA", "Punti+Rimb+Ass", 1],
-      ["FG2M", "Tiri da 2 segnati", 1], ["FG2A", "Tiri da 2 tentati", 0], ["FG3A", "Tiri da 3 tentati", 0], ["FTM", "Tiri liberi segnati", 1], ["FTA", "Tiri liberi tentati", 0]];
+    const ST = [["PTS", "Punti", 1], ["REB", "Rimbalzi", 1], ["AST", "Assist", 1], ["FG3M", "Tiri da 3 realizzati", 1], ["STL", "Rubate", 1], ["BLK", "Stoppate", 1], ["TOV", "Palle perse", -1], ["PRA", "Punti+Rimb+Ass", 1], ["AR", "Assist+Rimbalzi", 1],
+      ["FGM", "Tiri totali realizzati", 1], ["FGA", "Tiri totali tentati", 0], ["FG2M", "Tiri da 2 segnati", 1], ["FG2A", "Tiri da 2 tentati", 0], ["FG3A", "Tiri da 3 tentati", 0], ["FTM", "Tiri liberi segnati", 1], ["FTA", "Tiri liberi tentati", 0]];
     const metrics = [], vals = [{}, {}];
     const add = (key, label, group, fmt, dir, f) => { metrics.push({ key, label, group, fmt, dir }); S.forEach((x, i) => { vals[i][key] = f(x); }); };
     add("pmin", "Minuti attesi", "Prossima partita (proiezione)", "n1", 0, x => (x.pr ? x.pr.minutes : null));
