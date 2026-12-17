@@ -1,19 +1,11 @@
 Competizione eng.1 -> docs/epl/data
-Stagione 2026-27: controllo le partite dal 2026-12-11 al 2026-12-16
+Stagione 2026-27: controllo le partite dal 2026-12-11 al 2026-12-17
 Stagione 2026-27: 0 partite nuove
 Foto Premier League (sito ufficiale): 610 giocatori su 617 nelle rose; elenco 1028; non abbinati 408: ['George Abbott (Spurs)', "Zach Abbott (Nott'm Forest)", 'Ahmed Abdullahi (Sunderland)', 'Joshua Abe (Liverpool)', 'Tayo Adaramola (Crystal Palace)', 'Miracle Adewole (Spurs)', 'Simon Adingra (Sunderland)', 'Demiane Agustien (Arsenal)', 'Damola Ajayi (Spurs)', 'Manuel Akanji (Man City)', 'Matai Akinmboni (Bournemouth)', 'David Akintola (Hull)']
-Indisponibili (regola ultime partite): 57 assenti, 2 in dubbio
+Indisponibili (regola ultime partite): 58 assenti, 2 in dubbio
   Understat (dati): Expecting value: line 1 column 1 (char 0)
 ATTENZIONE Understat: dati delle squadre non trovati nella pagina
-Fatto: 2026-12-16T19:41:16Z 7 file, 49 partite in calendario, 617 giocatori in rosa
+Fatto: 2026-12-17T00:01:00Z 7 file, 50 partite in calendario, 617 giocatori in rosa
 epl: 160 giornate, 530 partite in 4s; occasioni giocatori 1202 (previste 0.732, riuscite 0.742); squadre 2351 (previste 0.75, riuscite 0.743)
 fatto in 0s · partite 0 · errori 0
 confronto con i tabellini: {}
-Competizione eng.1 -> docs/epl/data
-Stagione 2026-27: controllo le partite dal 2026-12-11 al 2026-12-16
-Stagione 2026-27: 0 partite nuove
-Foto Premier League (sito ufficiale): 610 giocatori su 617 nelle rose; elenco 1028; non abbinati 408: ['George Abbott (Spurs)', "Zach Abbott (Nott'm Forest)", 'Ahmed Abdullahi (Sunderland)', 'Joshua Abe (Liverpool)', 'Tayo Adaramola (Crystal Palace)', 'Miracle Adewole (Spurs)', 'Simon Adingra (Sunderland)', 'Demiane Agustien (Arsenal)', 'Damola Ajayi (Spurs)', 'Manuel Akanji (Man City)', 'Matai Akinmboni (Bournemouth)', 'David Akintola (Hull)']
-Indisponibili (regola ultime partite): 57 assenti, 2 in dubbio
-  Understat (dati): Expecting value: line 1 column 1 (char 0)
-ATTENZIONE Understat: dati delle squadre non trovati nella pagina
-Fatto: 2026-12-16T19:41:43Z 7 file, 49 partite in calendario, 617 giocatori in rosa
