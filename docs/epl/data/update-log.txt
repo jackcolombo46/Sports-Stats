@@ -11,3 +11,11 @@ epl: 161 giornate, 535 partite in 5s; occasioni giocatori 1214 (previste 0.732, 
 epl 2026-27: 4 partite nuove, 0 da fare
 fatto in 0s · partite 4 · errori 0
 confronto con i tabellini: {'gol ok': 126, 'ast ok': 126, 'sh ok': 125, 'sot ok': 123, 'fc ok': 122, 'fs ok': 124, 'yc ok': 125, 'min ok': 126, 'fs diverso': 2, 'fc diverso': 4, 'sot diverso': 3, 'sh diverso': 1, 'yc diverso': 1}
+Competizione eng.1 -> docs/epl/data
+Stagione 2026-27: controllo le partite dal 2026-12-16 al 2026-12-19
+Stagione 2026-27: 0 partite nuove
+Foto Premier League (sito ufficiale): 611 giocatori su 618 nelle rose; elenco 1029; non abbinati 408: ['George Abbott (Spurs)', "Zach Abbott (Nott'm Forest)", 'Ahmed Abdullahi (Sunderland)', 'Joshua Abe (Liverpool)', 'Tayo Adaramola (Crystal Palace)', 'Miracle Adewole (Spurs)', 'Simon Adingra (Sunderland)', 'Demiane Agustien (Arsenal)', 'Damola Ajayi (Spurs)', 'Manuel Akanji (Man City)', 'Matai Akinmboni (Bournemouth)', 'David Akintola (Hull)']
+Indisponibili (regola ultime partite): 68 assenti, 2 in dubbio
+  Understat (dati): Expecting value: line 1 column 1 (char 0)
+ATTENZIONE Understat: dati delle squadre non trovati nella pagina
+Fatto: 2026-12-19T21:15:16Z 7 file, 45 partite in calendario, 618 giocatori in rosa
