@@ -1,13 +1,9 @@
-Stagione 2026-27: 380 partite in calendario, 0 nuove da scaricare
+Stagione 2026-27: 380 partite in calendario, 5 nuove da scaricare
 Foto: 2 giocatori
 Foto dalle rose: 0 nuove
 Foto: lette 40 partite, 340 giocatori con foto
-Fatto: 2026-12-30T18:41:24Z 6 file, 34 partite in calendario, 315 giocatori, 20 squadre
-eurolega: 144 giornate, 597 partite in 13s; occasioni giocatori 43333 (previste 0.784, riuscite 0.786); squadre 3635 (previste 0.769, riuscite 0.747)
-fatto in 0s · partite 0 · errori 0
-confronto con i tabellini: {}
-Stagione 2026-27: 380 partite in calendario, 0 nuove da scaricare
-Foto: 2 giocatori
-Foto dalle rose: 0 nuove
-Foto: lette 40 partite, 340 giocatori con foto
-Fatto: 2026-12-30T18:42:17Z 6 file, 34 partite in calendario, 315 giocatori, 20 squadre
+Fatto: 2026-12-31T01:16:53Z 6 file, 29 partite in calendario, 318 giocatori, 20 squadre
+eurolega: 145 giornate, 602 partite in 19s; occasioni giocatori 43696 (previste 0.784, riuscite 0.786); squadre 3666 (previste 0.769, riuscite 0.747)
+eurolega 2026-27: 5 partite nuove, 0 da fare
+fatto in 3s · partite 5 · errori 0
+confronto con i tabellini: {'pts ok': 115, 'reb ok': 115, 'ast ok': 115, 'stl ok': 115, 'blk ok': 115, 'tov ok': 115, 'fg3m ok': 115, 'min ok': 115}
